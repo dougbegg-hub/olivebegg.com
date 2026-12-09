@@ -7,6 +7,25 @@
 <meta name="description" content="Dance portfolio of Olive Begg, Sydney, Australia. Class of 2026.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#0A0B0F">
+<!-- Google Analytics (append ?notrack to the address once on a device to stop counting your own visits there; ?track undoes it) -->
+<script>
+  (function(){
+    var ID='G-XTLDSQF94Q';
+    try{
+      var q=new URLSearchParams(location.search);
+      if(q.has('notrack')) localStorage.setItem('ob_notrack','1');
+      if(q.has('track')) localStorage.removeItem('ob_notrack');
+      if(localStorage.getItem('ob_notrack')==='1') window['ga-disable-'+ID]=true;
+    }catch(e){}
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments);};
+    gtag('js',new Date());
+    gtag('config',ID);
+    var s=document.createElement('script'); s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+    document.head.appendChild(s);
+  })();
+</script>
 <meta property="og:title" content="Olive Begg · Dance">
 <meta property="og:description" content="Dancer, choreographer, composer. Sydney, Australia.">
 <meta property="og:type" content="website">
@@ -521,10 +540,19 @@
         var f=document.createElement('iframe');
         var st=b.getAttribute('data-start');
         f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1'+(st?'&start='+st:'');
-        f.title='Light Will Win'; f.allow='autoplay; fullscreen; encrypted-media';
+        var t=(b.getAttribute('aria-label')||'').replace(/^Play (the )?/,'');
+        f.title=t||'Video'; f.allow='autoplay; fullscreen; encrypted-media';
+        if(window.gtag) gtag('event','video_play',{video_title:t,video_id:id});
         f.setAttribute('allowfullscreen','');
         b.style.aspectRatio='16/9';
         b.replaceChildren(f);
+      });
+    });
+
+    document.querySelectorAll('a.watch, .rep a').forEach(function(a){
+      a.addEventListener('click',function(){
+        var t=a.querySelector('.t'); t=t?t.textContent:'Rachmaninov';
+        if(window.gtag) gtag('event','video_link',{video_title:t,link_url:a.href});
       });
     });
   })();
